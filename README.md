@@ -1,3 +1,5 @@
+![Status](https://img.shields.io/badge/status-in%20development-orange)
+
 # ZhongMode (中文模式)
 
 Turn your Windows desktop into a Chinese-learning environment.
