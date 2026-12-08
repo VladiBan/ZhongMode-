@@ -8,7 +8,7 @@ Instead of relying only on traditional language-learning exercises, ZhongMode ai
 
 When users encounter unfamiliar text, they can select it to view its Pinyin pronunciation and English translation.
 
-Planned Features
+# Planned Features
 
 Chinese UI Immersion – Display supported interface elements in Simplified Chinese.
 
@@ -22,7 +22,7 @@ Personal Vocabulary – Save and organise new words.
 
 Learning Tools – Review saved vocabulary and track progress.
 
-Technologies
+# Technologies
 
 C#
 
