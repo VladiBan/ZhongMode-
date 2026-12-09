@@ -1,6 +1,6 @@
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
-# ZhongMode (中文模式)
+# ZhongMode (中文模式) (ЖонгМод)
 
 Превърнете своя Windows компютър в среда за изучаване на китайски език.
 
