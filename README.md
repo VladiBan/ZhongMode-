@@ -2,6 +2,38 @@
 
 # ZhongMode (中文模式)
 
+Превърнете своя Windows компютър в среда за изучаване на китайски език.
+
+ZhongMode е настолно приложение за Windows, създадено с цел да помага на потребителите да изучават китайски език чрез ежедневната употреба на компютъра.
+
+Вместо да разчита единствено на традиционни упражнения за изучаване на езици, ZhongMode цели да потопи потребителите в среда на опростен китайски език, като показва поддържаните елементи от интерфейса на Windows и други приложения на китайски.
+
+Когато потребителите срещнат непознат текст, те ще могат да го маркират, за да видят неговото произношение чрез Пинин и превод на английски език.
+
+# Планирани функции
+
+**Китайски интерфейс** – Показване на поддържани елементи от интерфейса на опростен китайски език.
+
+**Интерактивен речник** – Маркиране на текст за проверка на неговото значение.
+
+**Поддръжка на Пинин** – Показване на произношението с тонови знаци.
+
+**Превод на английски** – Разбиране на непознати китайски думи и изрази.
+
+**Личен речник** – Запазване и организиране на нови думи.
+
+**Инструменти за обучение** – Преговор на запазената лексика и проследяване на напредъка.
+
+# Използвани технологии
+
+- C#
+- .NET
+- WPF / XAML
+- Windows UI Automation
+- SQLite
+
+# ZhongMode (中文模式)
+
 Turn your Windows desktop into a Chinese-learning environment.
 
 ZhongMode is a Windows desktop application designed to help users learn Chinese through everyday computer use.
@@ -12,26 +44,22 @@ When users encounter unfamiliar text, they can select it to view its Pinyin pron
 
 # Planned Features
 
-Chinese UI Immersion – Display supported interface elements in Simplified Chinese.
+**Chinese UI Immersion** – Display supported interface elements in Simplified Chinese.
 
-Instant Dictionary – Select text to view its meaning.
+**Instant Dictionary** – Select text to view its meaning.
 
-Pinyin Support – Display Pinyin with tone marks.
+**Pinyin Support** – Display Pinyin with tone marks.
 
-English Translations – Understand unfamiliar Chinese words and phrases.
+**English Translations** – Understand unfamiliar Chinese words and phrases.
 
-Personal Vocabulary – Save and organise new words.
+**Personal Vocabulary** – Save and organise new words.
 
-Learning Tools – Review saved vocabulary and track progress.
+**Learning Tools** – Review saved vocabulary and track progress.
 
 # Technologies
 
-C#
-
-.NET
-
-WPF / XAML
-
-Windows UI Automation
-
-SQLite
+- C#
+- .NET
+- WPF / XAML
+- Windows UI Automation
+- SQLite
