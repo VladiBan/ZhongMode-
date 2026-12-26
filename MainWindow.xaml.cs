@@ -16,12 +16,16 @@ namespace ZhongMode
         private DictionaryEntry? _currentSearchResult = null;
         private GlobalLookupHotkey _selectedHotkey;
         private bool _hotkeyManagerInitialized;
+        private string _currentTheme = "Dark";
 
         public MainWindow()
         {
             InitializeComponent();
             _selectedHotkey = HotkeySettingsStore.Load();
             LookupHotkeyComboBox.SelectedValue = _selectedHotkey.ToString();
+            var savedTheme = ThemeSettingsStore.Load();
+            ThemeComboBox.SelectedValue = savedTheme;
+            ApplyTheme(savedTheme);
             SourceInitialized += MainWindow_SourceInitialized;
             Closed += (_, _) => _globalHotkeyManager.Dispose();
             ShowPage(AppPage.Home);
@@ -38,6 +42,51 @@ namespace ZhongMode
             else
             {
                 HotkeyStatus.Text = "Could not register this shortcut. Another application may already be using it; choose a different one.";
+            }
+        }
+
+
+        private void ThemeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ThemeComboBox.SelectedItem is not ComboBoxItem item)
+                return;
+
+            var theme = item.Tag?.ToString() == "Light" ? "Light" : "Dark";
+            ApplyTheme(theme);
+            ThemeSettingsStore.Save(theme);
+        }
+
+        private void ApplyTheme(string theme)
+        {
+            _currentTheme = theme == "Light" ? "Light" : "Dark";
+            var light = _currentTheme == "Light";
+            var lightColors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["F5F7FB"] = "FF18212B", ["D1D5E0"] = "FF354252", ["B5BDD0"] = "FF536174",
+                ["A9B4C0"] = "FF536174", ["8B95A8"] = "FF687487", ["6B7A8E"] = "FF687487",
+                ["5B6B7F"] = "FF758397", ["6ECFE6"] = "FF007D99", ["4DB8D9"] = "FF007D99",
+                ["D26ECFE6"] = "D2007D99", ["E25EC8E0"] = "E2007D99", ["D6F4FF"] = "FF00566A",
+                ["071319"] = "FF10212A", ["0A0C10"] = "FFF0F4F8", ["10141C"] = "FFE8EDF3",
+                ["12151F"] = "FFFFFFFF", ["17202B"] = "FFE2EAF1", ["FF171D27"] = "FFFFFFFF",
+                ["FF202A38"] = "FFE5ECF3", ["FF263747"] = "FFD5E3ED", ["213340"] = "FFCBDDE8",
+                ["F01B232F"] = "F8FFFFFF", ["E8141B26"] = "F0F5F8FC", ["E0192230"] = "F0FFFFFF",
+                ["D8141B25"] = "E8F4F7FA", ["E0263649"] = "E8E2EDF5", ["C81F2D3A"] = "D8D8E5EF",
+                ["A5141B25"] = "A5FFFFFF", ["B41C2436"] = "B4EAF1F7", ["C8101620"] = "C8E7EDF3",
+                ["D8151D2B"] = "D8F2F6FA", ["385B7A8E"] = "FF9BAEBE", ["456ECFE6"] = "45007D99",
+                ["506ECFE6"] = "50007D99", ["536ECFE6"] = "53007D99", ["806ECFE6"] = "80007D99",
+                ["70FFFFFF"] = "70007D99", ["B3D8F4FF"] = "B3007D99", ["30FFFFFF"] = "30001A2B",
+                ["20FFFFFF"] = "20001A2B", ["15FFFFFF"] = "15001A2B", ["00FFFFFF"] = "00FFFFFF",
+                ["000000"] = "000000",
+            };
+
+            foreach (var color in lightColors)
+            {
+                var hex = light && lightColors.TryGetValue(color.Key, out var lightHex) ? lightHex : color.Key;
+                var brushKey = "Palette" + color.Key;
+                var colorKey = "Color" + color.Key;
+                var parsed = (Color)ColorConverter.ConvertFromString("#" + hex);
+                Resources[brushKey] = new SolidColorBrush(parsed);
+                Resources[colorKey] = parsed;
             }
         }
 
@@ -83,7 +132,8 @@ namespace ZhongMode
                 status,
                 dictionary,
                 _vocabularyService,
-                capture.AnchorPosition);
+                capture.AnchorPosition,
+                _currentTheme);
             lookupWindow.Show();
             lookupWindow.Activate();
         }
@@ -103,6 +153,7 @@ namespace ZhongMode
         private void Dictionary_Click(object sender, RoutedEventArgs e)
         {
             ShowPage(AppPage.Dictionary);
+            DictionaryInput.Focus();
         }
 
         private void Vocabulary_Click(object sender, RoutedEventArgs e)
@@ -179,7 +230,8 @@ namespace ZhongMode
                 firstResult.Pinyin,
                 firstResult.Meaning,
                 example == null ? string.Empty : $"{example.Sentence} — {example.Translation}");
-            LookupStatus.Visibility = Visibility.Collapsed;
+            LookupStatus.Text = $"Found {results.Count} matching entr{(results.Count == 1 ? "y" : "ies")}.";
+            LookupStatus.Visibility = Visibility.Visible;
 
             var exists = _vocabularyService.WordExists(firstResult.Hanzi);
             SaveToVocabularyButton.IsEnabled = !exists;

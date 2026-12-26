@@ -1,8 +1,9 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 
 namespace ZhongMode;
 
@@ -19,13 +20,36 @@ public partial class FloatingLookupWindow : Window
         string captureStatus,
         CedictDictionary? dictionary,
         VocabularyService vocabularyService,
-        Point? anchorPosition)
+        Point? anchorPosition,
+        string theme = "Dark")
     {
         InitializeComponent();
+        ApplyTheme(theme);
         _dictionary = dictionary;
         _vocabularyService = vocabularyService;
         _anchorPosition = anchorPosition;
         DisplayText(selectedText, captureStatus);
+    }
+
+
+    private void ApplyTheme(string theme)
+    {
+        var light = theme == "Light";
+        Resources["FloatingPanelBrush"] = new SolidColorBrush(Color.FromArgb(
+            light ? (byte)246 : (byte)242, light ? (byte)250 : (byte)27, light ? (byte)252 : (byte)35, light ? (byte)255 : (byte)47));
+        Resources["FloatingInsetBrush"] = new SolidColorBrush(light
+            ? Color.FromArgb(235, 238, 244, 249)
+            : Color.FromArgb(225, 20, 28, 38));
+        Resources["FloatingEdgeBrush"] = new SolidColorBrush(light
+            ? Color.FromArgb(255, 190, 207, 220)
+            : Color.FromArgb(255, 65, 92, 113));
+        Resources["FloatingPrimaryText"] = new SolidColorBrush(light ? Color.FromRgb(24, 33, 43) : Color.FromRgb(245, 247, 251));
+        Resources["FloatingSecondaryText"] = new SolidColorBrush(light ? Color.FromRgb(53, 66, 82) : Color.FromRgb(209, 213, 224));
+        Resources["FloatingMutedText"] = new SolidColorBrush(light ? Color.FromRgb(104, 116, 135) : Color.FromRgb(139, 149, 168));
+        Resources["FloatingAccentBrush"] = new SolidColorBrush(light ? Color.FromRgb(0, 125, 153) : Color.FromRgb(110, 207, 230));
+        Resources["FloatingAccentButtonBackground"] = new SolidColorBrush(light ? Color.FromRgb(0, 125, 153) : Color.FromArgb(210, 110, 207, 230));
+        Resources["FloatingAccentButtonForeground"] = new SolidColorBrush(light ? Colors.White : Color.FromRgb(7, 19, 25));
+        Resources["FloatingQuietHoverBrush"] = new SolidColorBrush(light ? Color.FromRgb(225, 236, 243) : Color.FromRgb(26, 38, 52));
     }
 
     private void DisplayText(string? text, string status)

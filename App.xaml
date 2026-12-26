@@ -1,9 +1,14 @@
-﻿<Application x:Class="ZhongMode.App"
+<Application x:Class="ZhongMode.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:ZhongMode"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Main window background must be available before its local resources load. -->
+        <RadialGradientBrush x:Key="AmbientBackgroundBrush" Center="0.82,0.12" GradientOrigin="0.82,0.12" RadiusX="1.15" RadiusY="1.1">
+            <GradientStop Color="#17202B" Offset="0"/>
+            <GradientStop Color="#10141C" Offset="0.42"/>
+            <GradientStop Color="#0A0C10" Offset="1"/>
+        </RadialGradientBrush>
     </Application.Resources>
 </Application>

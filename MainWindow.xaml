@@ -6,51 +6,167 @@
         Width="1180"
         MinHeight="620"
         MinWidth="900"
-        Background="#0A0C10"
-        Foreground="#F5F7FB"
+        Background="{DynamicResource AmbientBackgroundBrush}"
+        Foreground="{DynamicResource PaletteF5F7FB}"
         FontFamily="Segoe UI"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
 
     <Window.Resources>
+
+        <!-- Theme palette: runtime switches these values between dark and light glass. -->
+        <Color x:Key="Color000000">#000000</Color>
+        <SolidColorBrush x:Key="Palette000000" Color="{StaticResource Color000000}"/>
+        <Color x:Key="Color00FFFFFF">#00FFFFFF</Color>
+        <SolidColorBrush x:Key="Palette00FFFFFF" Color="{StaticResource Color00FFFFFF}"/>
+        <Color x:Key="Color071319">#071319</Color>
+        <SolidColorBrush x:Key="Palette071319" Color="{StaticResource Color071319}"/>
+        <Color x:Key="Color0A0C10">#0A0C10</Color>
+        <SolidColorBrush x:Key="Palette0A0C10" Color="{StaticResource Color0A0C10}"/>
+        <Color x:Key="Color10141C">#10141C</Color>
+        <SolidColorBrush x:Key="Palette10141C" Color="{StaticResource Color10141C}"/>
+        <Color x:Key="Color12151F">#12151F</Color>
+        <SolidColorBrush x:Key="Palette12151F" Color="{StaticResource Color12151F}"/>
+        <Color x:Key="Color15FFFFFF">#15FFFFFF</Color>
+        <SolidColorBrush x:Key="Palette15FFFFFF" Color="{StaticResource Color15FFFFFF}"/>
+        <Color x:Key="Color17202B">#17202B</Color>
+        <SolidColorBrush x:Key="Palette17202B" Color="{StaticResource Color17202B}"/>
+        <Color x:Key="Color20FFFFFF">#20FFFFFF</Color>
+        <SolidColorBrush x:Key="Palette20FFFFFF" Color="{StaticResource Color20FFFFFF}"/>
+        <Color x:Key="Color213340">#213340</Color>
+        <SolidColorBrush x:Key="Palette213340" Color="{StaticResource Color213340}"/>
+        <Color x:Key="Color30FFFFFF">#30FFFFFF</Color>
+        <SolidColorBrush x:Key="Palette30FFFFFF" Color="{StaticResource Color30FFFFFF}"/>
+        <Color x:Key="Color385B7A8E">#385B7A8E</Color>
+        <SolidColorBrush x:Key="Palette385B7A8E" Color="{StaticResource Color385B7A8E}"/>
+        <Color x:Key="Color456ECFE6">#456ECFE6</Color>
+        <SolidColorBrush x:Key="Palette456ECFE6" Color="{StaticResource Color456ECFE6}"/>
+        <Color x:Key="Color4DB8D9">#4DB8D9</Color>
+        <SolidColorBrush x:Key="Palette4DB8D9" Color="{StaticResource Color4DB8D9}"/>
+        <Color x:Key="Color506ECFE6">#506ECFE6</Color>
+        <SolidColorBrush x:Key="Palette506ECFE6" Color="{StaticResource Color506ECFE6}"/>
+        <Color x:Key="Color536ECFE6">#536ECFE6</Color>
+        <SolidColorBrush x:Key="Palette536ECFE6" Color="{StaticResource Color536ECFE6}"/>
+        <Color x:Key="Color5B6B7F">#5B6B7F</Color>
+        <SolidColorBrush x:Key="Palette5B6B7F" Color="{StaticResource Color5B6B7F}"/>
+        <Color x:Key="Color6B7A8E">#6B7A8E</Color>
+        <SolidColorBrush x:Key="Palette6B7A8E" Color="{StaticResource Color6B7A8E}"/>
+        <Color x:Key="Color6ECFE6">#6ECFE6</Color>
+        <SolidColorBrush x:Key="Palette6ECFE6" Color="{StaticResource Color6ECFE6}"/>
+        <Color x:Key="Color70FFFFFF">#70FFFFFF</Color>
+        <SolidColorBrush x:Key="Palette70FFFFFF" Color="{StaticResource Color70FFFFFF}"/>
+        <Color x:Key="Color806ECFE6">#806ECFE6</Color>
+        <SolidColorBrush x:Key="Palette806ECFE6" Color="{StaticResource Color806ECFE6}"/>
+        <Color x:Key="Color8B95A8">#8B95A8</Color>
+        <SolidColorBrush x:Key="Palette8B95A8" Color="{StaticResource Color8B95A8}"/>
+        <Color x:Key="ColorA5141B25">#A5141B25</Color>
+        <SolidColorBrush x:Key="PaletteA5141B25" Color="{StaticResource ColorA5141B25}"/>
+        <Color x:Key="ColorA9B4C0">#A9B4C0</Color>
+        <SolidColorBrush x:Key="PaletteA9B4C0" Color="{StaticResource ColorA9B4C0}"/>
+        <Color x:Key="ColorB3D8F4FF">#B3D8F4FF</Color>
+        <SolidColorBrush x:Key="PaletteB3D8F4FF" Color="{StaticResource ColorB3D8F4FF}"/>
+        <Color x:Key="ColorB41C2436">#B41C2436</Color>
+        <SolidColorBrush x:Key="PaletteB41C2436" Color="{StaticResource ColorB41C2436}"/>
+        <Color x:Key="ColorB5BDD0">#B5BDD0</Color>
+        <SolidColorBrush x:Key="PaletteB5BDD0" Color="{StaticResource ColorB5BDD0}"/>
+        <Color x:Key="ColorC8101620">#C8101620</Color>
+        <SolidColorBrush x:Key="PaletteC8101620" Color="{StaticResource ColorC8101620}"/>
+        <Color x:Key="ColorC81F2D3A">#C81F2D3A</Color>
+        <SolidColorBrush x:Key="PaletteC81F2D3A" Color="{StaticResource ColorC81F2D3A}"/>
+        <Color x:Key="ColorD1D5E0">#D1D5E0</Color>
+        <SolidColorBrush x:Key="PaletteD1D5E0" Color="{StaticResource ColorD1D5E0}"/>
+        <Color x:Key="ColorD26ECFE6">#D26ECFE6</Color>
+        <SolidColorBrush x:Key="PaletteD26ECFE6" Color="{StaticResource ColorD26ECFE6}"/>
+        <Color x:Key="ColorD6F4FF">#D6F4FF</Color>
+        <SolidColorBrush x:Key="PaletteD6F4FF" Color="{StaticResource ColorD6F4FF}"/>
+        <Color x:Key="ColorD8141B25">#D8141B25</Color>
+        <SolidColorBrush x:Key="PaletteD8141B25" Color="{StaticResource ColorD8141B25}"/>
+        <Color x:Key="ColorD8151D2B">#D8151D2B</Color>
+        <SolidColorBrush x:Key="PaletteD8151D2B" Color="{StaticResource ColorD8151D2B}"/>
+        <Color x:Key="ColorE0192230">#E0192230</Color>
+        <SolidColorBrush x:Key="PaletteE0192230" Color="{StaticResource ColorE0192230}"/>
+        <Color x:Key="ColorE0263649">#E0263649</Color>
+        <SolidColorBrush x:Key="PaletteE0263649" Color="{StaticResource ColorE0263649}"/>
+        <Color x:Key="ColorE25EC8E0">#E25EC8E0</Color>
+        <SolidColorBrush x:Key="PaletteE25EC8E0" Color="{StaticResource ColorE25EC8E0}"/>
+        <Color x:Key="ColorE8141B26">#E8141B26</Color>
+        <SolidColorBrush x:Key="PaletteE8141B26" Color="{StaticResource ColorE8141B26}"/>
+        <Color x:Key="ColorF01B232F">#F01B232F</Color>
+        <SolidColorBrush x:Key="PaletteF01B232F" Color="{StaticResource ColorF01B232F}"/>
+        <Color x:Key="ColorF5F7FB">#F5F7FB</Color>
+        <SolidColorBrush x:Key="PaletteF5F7FB" Color="{StaticResource ColorF5F7FB}"/>
+        <Color x:Key="ColorFF171D27">#FF171D27</Color>
+        <SolidColorBrush x:Key="PaletteFF171D27" Color="{StaticResource ColorFF171D27}"/>
+        <Color x:Key="ColorFF202A38">#FF202A38</Color>
+        <SolidColorBrush x:Key="PaletteFF202A38" Color="{StaticResource ColorFF202A38}"/>
+        <Color x:Key="ColorFF263747">#FF263747</Color>
+        <SolidColorBrush x:Key="PaletteFF263747" Color="{StaticResource ColorFF263747}"/>
+
+        <!-- Ambient lighting beneath the translucent glass surfaces -->
+        <RadialGradientBrush x:Key="AmbientBackgroundBrush" Center="0.82,0.12" GradientOrigin="0.82,0.12" RadiusX="1.15" RadiusY="1.1">
+            <GradientStop Color="{DynamicResource Color17202B}" Offset="0"/>
+            <GradientStop Color="{DynamicResource Color10141C}" Offset="0.42"/>
+            <GradientStop Color="{DynamicResource Color0A0C10}" Offset="1"/>
+        </RadialGradientBrush>
+
         <!-- Color Palette -->
-        <SolidColorBrush x:Key="BackgroundDarkBrush" Color="#0A0C10"/>
-        <SolidColorBrush x:Key="SurfaceDarkBrush" Color="#12151F"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#8B95A8"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#6ECFE6"/>
-        <SolidColorBrush x:Key="AccentBrushAlt" Color="#4DB8D9"/>
-        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F7FB"/>
-        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D1D5E0"/>
+        <SolidColorBrush x:Key="BackgroundDarkBrush" Color="{DynamicResource Color0A0C10}"/>
+        <SolidColorBrush x:Key="SurfaceDarkBrush" Color="{DynamicResource Color12151F}"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="{DynamicResource Color8B95A8}"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource Color6ECFE6}"/>
+        <SolidColorBrush x:Key="AccentBrushAlt" Color="{DynamicResource Color4DB8D9}"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="{DynamicResource ColorF5F7FB}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource ColorD1D5E0}"/>
 
         <!-- Glass Surface Gradients -->
         <LinearGradientBrush x:Key="SurfaceBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#D31B232F" Offset="0"/>
-            <GradientStop Color="#B9141B26" Offset="1"/>
+            <GradientStop Color="{DynamicResource ColorF01B232F}" Offset="0"/>
+            <GradientStop Color="{DynamicResource ColorE8141B26}" Offset="1"/>
         </LinearGradientBrush>
 
         <LinearGradientBrush x:Key="SurfaceHoverBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#E0263649" Offset="0"/>
-            <GradientStop Color="#C81F2D3A" Offset="1"/>
+            <GradientStop Color="{DynamicResource ColorE0263649}" Offset="0"/>
+            <GradientStop Color="{DynamicResource ColorC81F2D3A}" Offset="1"/>
         </LinearGradientBrush>
 
         <LinearGradientBrush x:Key="InsetSurfaceBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#8C192230" Offset="0"/>
-            <GradientStop Color="#6E141B25" Offset="1"/>
+            <GradientStop Color="{DynamicResource ColorE0192230}" Offset="0"/>
+            <GradientStop Color="{DynamicResource ColorD8141B25}" Offset="1"/>
         </LinearGradientBrush>
 
         <!-- Glass Edge/Border Gradient (subtle light reflection) -->
         <LinearGradientBrush x:Key="GlassEdgeBrush" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#506ECFE6" Offset="0"/>
-            <GradientStop Color="#20FFFFFF" Offset="0.4"/>
-            <GradientStop Color="#15FFFFFF" Offset="1"/>
+            <GradientStop Color="{DynamicResource Color506ECFE6}" Offset="0"/>
+            <GradientStop Color="{DynamicResource Color20FFFFFF}" Offset="0.4"/>
+            <GradientStop Color="{DynamicResource Color15FFFFFF}" Offset="1"/>
         </LinearGradientBrush>
 
         <!-- Drop Shadow Effect -->
-        <DropShadowEffect x:Key="GlassShadow" Color="#000000" BlurRadius="24" ShadowDepth="8" Opacity="0.32"/>
+        <DropShadowEffect x:Key="GlassShadow" Color="{DynamicResource Color000000}" BlurRadius="24" ShadowDepth="8" Opacity="0.32"/>
+
+        <Style x:Key="DarkComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource PaletteF5F7FB}"/>
+            <Setter Property="Background" Value="{DynamicResource PaletteFF171D27}"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PaletteFF263747}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource Palette6ECFE6}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PaletteFF202A38}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource Palette6ECFE6}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
 
         <!-- Navigation Button Style -->
         <Style x:Key="NavButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#D1D5E0"/>
+            <Setter Property="Foreground" Value="{DynamicResource PaletteD1D5E0}"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Padding" Value="14,12"/>
             <Setter Property="Margin" Value="0,4"/>
@@ -65,18 +181,22 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
+                                CornerRadius="14"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter VerticalAlignment="Center"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#1E2A3A"/>
-                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#536ECFE6"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource SurfaceHoverBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource Palette536ECFE6}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#213340"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource Palette213340}"/>
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource Palette806ECFE6}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.5"/>
@@ -92,45 +212,25 @@
             <Setter Property="Height" Value="46"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="Padding" Value="13,10"/>
-            <Setter Property="Background" Value="#A5141B25"/>
-            <Setter Property="Foreground" Value="#F5F7FB"/>
-            <Setter Property="CaretBrush" Value="#6ECFE6"/>
+            <Setter Property="Background" Value="{DynamicResource PaletteFF171D27}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PaletteF5F7FB}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Palette6ECFE6}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#385B7A8E"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Palette385B7A8E}"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="SelectionBrush" Value="#456ECFE6"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="TextBoxBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="TextBoxBorder" Property="BorderBrush" Value="#806ECFE6"/>
-                                <Setter TargetName="TextBoxBorder" Property="Background" Value="#B41C2436"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="SelectionBrush" Value="{DynamicResource Palette456ECFE6}"/>
+
         </Style>
 
         <!-- Accent Button Style -->
         <Style x:Key="AccentButton" TargetType="Button">
-            <Setter Property="Background" Value="#D26ECFE6"/>
-            <Setter Property="Foreground" Value="#071319"/>
+            <Setter Property="Background" Value="{DynamicResource PaletteD26ECFE6}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Palette071319}"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Padding" Value="18,12"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#70FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Palette70FFFFFF}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -139,18 +239,21 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
+                                CornerRadius="14"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="AccentButtonBorder" Property="Background" Value="#E25EC8E0"/>
-                                <Setter TargetName="AccentButtonBorder" Property="BorderBrush" Value="#B3D8F4FF"/>
+                                <Setter TargetName="AccentButtonBorder" Property="Background" Value="{DynamicResource PaletteE25EC8E0}"/>
+                                <Setter TargetName="AccentButtonBorder" Property="BorderBrush" Value="{DynamicResource PaletteB3D8F4FF}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="AccentButtonBorder" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="AccentButtonBorder" Property="BorderBrush" Value="{DynamicResource PaletteD6F4FF}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="AccentButtonBorder" Property="Opacity" Value="0.48"/>
@@ -166,16 +269,16 @@
             <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{StaticResource GlassEdgeBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="CornerRadius" Value="20"/>
             <Setter Property="Effect" Value="{StaticResource GlassShadow}"/>
         </Style>
 
         <!-- Inset Glass Panel Style -->
         <Style x:Key="InsetGlassPanel" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource InsetSurfaceBrush}"/>
-            <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Palette30FFFFFF}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="CornerRadius" Value="14"/>
         </Style>
     </Window.Resources>
 
@@ -188,12 +291,12 @@
         <Border Grid.Column="0">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#D8151D2B" Offset="0"/>
-                    <GradientStop Color="#C8101620" Offset="1"/>
+                    <GradientStop Color="{DynamicResource ColorD8151D2B}" Offset="0"/>
+                    <GradientStop Color="{DynamicResource ColorC8101620}" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
             <Border.Effect>
-                <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="0" Opacity="0.4"/>
+                <DropShadowEffect Color="{DynamicResource Color000000}" BlurRadius="20" ShadowDepth="0" Opacity="0.4"/>
             </Border.Effect>
             <Grid Margin="18,22">
                 <Grid.RowDefinitions>
@@ -210,7 +313,7 @@
                     <TextBlock Text="ZHONGMODE"
                                FontSize="11"
                                FontWeight="SemiBold"
-                               Foreground="#6B7A8E"
+                               Foreground="{DynamicResource Palette6B7A8E}"
                                Margin="2,5,0,30"/>
                 </StackPanel>
 
@@ -233,19 +336,19 @@
                     <Border Height="1">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Color="#20FFFFFF" Offset="0"/>
-                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                <GradientStop Color="{DynamicResource Color20FFFFFF}" Offset="0"/>
+                                <GradientStop Color="{DynamicResource Color00FFFFFF}" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
                     </Border>
-                    <Border Height="0.5" Background="#15FFFFFF" Margin="0,1,0,13"/>
+                    <Border Height="0.5" Background="{DynamicResource Palette15FFFFFF}" Margin="0,1,0,13"/>
                     <TextBlock Text="LEARNING CHINESE"
                                FontSize="10"
                                FontWeight="SemiBold"
-                               Foreground="#5B6B7F"/>
+                               Foreground="{DynamicResource Palette5B6B7F}"/>
                     <TextBlock Text="Learn a little every day."
                                FontSize="12"
-                               Foreground="#8B95A8"
+                               Foreground="{DynamicResource Palette8B95A8}"
                                Margin="0,5,0,0"/>
                 </StackPanel>
             </Grid>
@@ -254,15 +357,15 @@
         <ScrollViewer Grid.Column="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Background="#0A0C10"
-                      Foreground="#F5F7FB">
+                      Background="Transparent"
+                      Foreground="{DynamicResource PaletteF5F7FB}">
             <Grid Margin="38,34,38,40">
                 <StackPanel x:Name="HomePage">
                     <TextBlock Text="Welcome to ZhongMode"
                                FontSize="30"
                                FontWeight="Bold"
                                Margin="0,0,0,8"
-                               Foreground="#F5F7FB"/>
+                               Foreground="{DynamicResource PaletteF5F7FB}"/>
                     <TextBlock Text="Learn Chinese through everyday computer use."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
@@ -279,10 +382,10 @@
                             <TextBlock Text="Your Chinese learning journey starts here."
                                        FontSize="16"
                                        Margin="0,9,0,16"
-                                       Foreground="#F5F7FB"/>
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
                             <TextBlock Text="Explore Chinese words, discover their meaning, and start building your vocabulary one phrase at a time."
                                        FontSize="14"
-                                       Foreground="#A9B4C0"
+                                       Foreground="{DynamicResource PaletteA9B4C0}"
                                        TextWrapping="Wrap"
                                        MaxWidth="690"/>
                         </StackPanel>
@@ -292,7 +395,7 @@
                                FontSize="20"
                                FontWeight="Bold"
                                Margin="0,4,0,12"
-                               Foreground="#F5F7FB"/>
+                               Foreground="{DynamicResource PaletteF5F7FB}"/>
 
                     <Button Content="字   Look up a Chinese word"
                             Style="{StaticResource NavButton}"
@@ -300,14 +403,14 @@
                             Click="Dictionary_Click"/>
 
                     <Border Style="{StaticResource GlassPanel}"
-                            CornerRadius="12" 
+                            CornerRadius="16" 
                             Padding="20" 
                             Margin="0,20,0,0">
                         <StackPanel>
                             <TextBlock Text="A small daily practice"
                                        FontSize="16"
                                        FontWeight="SemiBold"
-                                       Foreground="#F5F7FB"/>
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
                             <TextBlock Text="Try learning one new word today. The Dictionary includes a small set of sample entries to help you explore the app."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
@@ -322,7 +425,7 @@
                                FontSize="30"
                                FontWeight="Bold"
                                Margin="0,0,0,8"
-                               Foreground="#F5F7FB"/>
+                               Foreground="{DynamicResource PaletteF5F7FB}"/>
                     <TextBlock Text="Search the offline Chinese-English dictionary by Chinese, tone-marked Pinyin, or English."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
@@ -334,7 +437,7 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Margin="0,0,0,7"
-                                       Foreground="#F5F7FB"/>
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
                             <TextBlock Text="Look up Simplified or Traditional Chinese words and phrases, Pinyin, or English meanings."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
@@ -347,7 +450,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBox x:Name="DictionaryInput"
                                          Style="{StaticResource SurfaceTextBox}"
-                                         ToolTip="Enter a Chinese word, for example 你好"
+                                         MinWidth="260"
+                                         ToolTip="Enter Chinese, Pinyin or English, for example 你好 / ni hao / hello"
                                          KeyDown="DictionaryInput_KeyDown"/>
                                 <Button Grid.Column="1"
                                         Content="Look up"
@@ -358,7 +462,7 @@
 
                             <TextBlock Text="CC-CEDICT provides Pinyin and one or more English definitions for each entry."
                                        FontSize="12"
-                                       Foreground="#6B7A8E"
+                                       Foreground="{DynamicResource Palette6B7A8E}"
                                        Margin="2,8,0,0"/>
 
                             <Border Style="{StaticResource InsetGlassPanel}" Padding="20" Margin="0,24,0,0">
@@ -366,7 +470,7 @@
                                     <TextBlock Text="RESULT"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#6B7A8E"
+                                               Foreground="{DynamicResource Palette6B7A8E}"
                                                Margin="0,0,0,10"/>
                                     <TextBlock x:Name="ResultWord"
                                                Text=""
@@ -377,11 +481,11 @@
                                                Text=""
                                                FontSize="19"
                                                Margin="0,4,0,2"
-                                               Foreground="#D1D5E0"/>
+                                               Foreground="{DynamicResource PaletteD1D5E0}"/>
                                     <TextBlock x:Name="ResultMeaning"
                                                Text=""
                                                FontSize="16"
-                                               Foreground="#B5BDD0"/>
+                                               Foreground="{DynamicResource PaletteB5BDD0}"/>
                                     <TextBlock x:Name="ResultExample"
                                                Text=""
                                                FontSize="14"
@@ -392,7 +496,7 @@
                                     <TextBlock x:Name="LookupStatus"
                                                 Visibility="Collapsed"
                                                 FontSize="13"
-                                                Foreground="#6ECFE6"
+                                                Foreground="{DynamicResource Palette6ECFE6}"
                                                 TextWrapping="Wrap"
                                                 Margin="0,14,0,0"/>
                                     <Button x:Name="SaveToVocabularyButton"
@@ -406,7 +510,7 @@
                                                    FontSize="14"
                                                    FontWeight="SemiBold"
                                                    Margin="0,0,0,6"
-                                                   Foreground="#D1D5E0"/>
+                                                   Foreground="{DynamicResource PaletteD1D5E0}"/>
                                         <ItemsControl x:Name="AlternativeResultsList">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
@@ -424,10 +528,10 @@
                                                                 <TextBlock Text="{Binding Pinyin}" 
                                                                            FontSize="14" 
                                                                            Margin="0,3,0,0"
-                                                                           Foreground="#D1D5E0"/>
+                                                                           Foreground="{DynamicResource PaletteD1D5E0}"/>
                                                                 <TextBlock Text="{Binding Meaning}"
                                                                            FontSize="13"
-                                                                           Foreground="#B5BDD0"
+                                                                           Foreground="{DynamicResource PaletteB5BDD0}"
                                                                            TextWrapping="Wrap"
                                                                            Margin="0,2,0,0"/>
                                                             </StackPanel>
@@ -452,7 +556,7 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Margin="0,0,0,7"
-                                       Foreground="#F5F7FB"/>
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
                             <TextBlock Text="Enter Chinese to see dictionary-based Pinyin and a longest-match word breakdown."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
@@ -473,7 +577,7 @@
                                        FontSize="18"
                                        TextWrapping="Wrap"
                                        Margin="0,16,0,8"
-                                       Foreground="#D1D5E0"
+                                       Foreground="{DynamicResource PaletteD1D5E0}"
                                        Visibility="Collapsed"/>
                             <TextBlock x:Name="SentenceAnalysisStatus"
                                        FontSize="13"
@@ -498,10 +602,10 @@
                                                     <TextBlock Text="{Binding Pinyin}" 
                                                                FontSize="14" 
                                                                Margin="0,3,0,0"
-                                                               Foreground="#D1D5E0"/>
+                                                               Foreground="{DynamicResource PaletteD1D5E0}"/>
                                                     <TextBlock Text="{Binding Meaning}"
                                                                FontSize="13"
-                                                               Foreground="#B5BDD0"
+                                                               Foreground="{DynamicResource PaletteB5BDD0}"
                                                                TextWrapping="Wrap"
                                                                Margin="0,2,0,0"/>
                                                 </StackPanel>
@@ -521,12 +625,12 @@
                     </Border>
                             <TextBlock Text="Dictionary lookups run locally after CC-CEDICT data is installed. See data/CC-CEDICT-ATTRIBUTION.txt for source and license."
                                        FontSize="12"
-                                       Foreground="#5B6B7F"
+                                       Foreground="{DynamicResource Palette5B6B7F}"
                                        TextWrapping="Wrap"
                                        Margin="0,16,0,0"/>
                     <TextBlock Text="Original beginner examples are provided under CC0 1.0; see data/BEGINNER-EXAMPLES-ATTRIBUTION.txt."
                                FontSize="12"
-                               Foreground="#5B6B7F"
+                               Foreground="{DynamicResource Palette5B6B7F}"
                                TextWrapping="Wrap"
                                Margin="0,6,0,0"/>
                         </StackPanel>
@@ -538,7 +642,7 @@
                                FontSize="30"
                                FontWeight="Bold"
                                Margin="0,0,0,8"
-                               Foreground="#F5F7FB"/>
+                               Foreground="{DynamicResource PaletteF5F7FB}"/>
                     <TextBlock Text="Words you've saved for later review."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
@@ -553,7 +657,7 @@
                                        TextWrapping="Wrap"/>
                             <ListBox x:Name="VocabularyListBox"
                                      Background="Transparent"
-                                     Foreground="#F5F7FB"
+                                     Foreground="{DynamicResource PaletteF5F7FB}"
                                      BorderThickness="0"
                                      Visibility="Collapsed">
                                 <ListBox.ItemTemplate>
@@ -572,10 +676,10 @@
                                                     <TextBlock Text="{Binding Pinyin}"
                                                                FontSize="14"
                                                                Margin="0,4,0,2"
-                                                               Foreground="#D1D5E0"/>
+                                                               Foreground="{DynamicResource PaletteD1D5E0}"/>
                                                     <TextBlock Text="{Binding Meaning}"
                                                                FontSize="13"
-                                                               Foreground="#B5BDD0"/>
+                                                               Foreground="{DynamicResource PaletteB5BDD0}"/>
                                                     <TextBlock Text="{Binding Example}"
                                                                FontSize="12"
                                                                Foreground="{StaticResource MutedBrush}"
@@ -585,7 +689,7 @@
                                                 <Button Grid.Column="1"
                                                         Content="✕"
                                                         Style="{StaticResource NavButton}"
-                                                        Foreground="#6ECFE6"
+                                                        Foreground="{DynamicResource Palette6ECFE6}"
                                                         FontSize="18"
                                                         VerticalAlignment="Top"
                                                         Click="RemoveVocabularyItem_Click"
@@ -605,35 +709,62 @@
                                FontSize="30"
                                FontWeight="Bold"
                                Margin="0,0,0,12"
-                               Foreground="#F5F7FB"/>
+                               Foreground="{DynamicResource PaletteF5F7FB}"/>
                     <TextBlock Text="Choose a global shortcut to look up selected text from another application. ZhongMode only reads a selection after you press the shortcut; it does not monitor typing."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                TextWrapping="Wrap"/>
                     <Border Style="{StaticResource GlassPanel}" Padding="20" Margin="0,24,0,0">
                         <StackPanel>
+                            <TextBlock Text="Appearance"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,12"
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
+                            <ComboBox x:Name="ThemeComboBox"
+                                      Width="260"
+                                      HorizontalAlignment="Left"
+                                      FontSize="14"
+                                      Padding="8"
+                                      Background="{DynamicResource PaletteFF171D27}"
+                                      Foreground="{DynamicResource PaletteF5F7FB}"
+                                      TextElement.Foreground="{DynamicResource PaletteF5F7FB}"
+                                      BorderBrush="{DynamicResource Palette385B7A8E}"
+                                      ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
+                                      SelectionChanged="ThemeComboBox_SelectionChanged">
+                                <ComboBoxItem Content="Dark Liquid Glass" Tag="Dark"/>
+                                <ComboBoxItem Content="Light Liquid Glass" Tag="Light"/>
+                            </ComboBox>
+                            <TextBlock Text="Switch between the dark and light glass color schemes."
+                                       FontSize="12"
+                                       Foreground="{DynamicResource Palette6B7A8E}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,8,0,20"/>
                             <TextBlock Text="Selected-text lookup shortcut"
                                        FontSize="18"
                                        FontWeight="SemiBold"
                                        Margin="0,0,0,12"
-                                       Foreground="#F5F7FB"/>
+                                       Foreground="{DynamicResource PaletteF5F7FB}"/>
                             <ComboBox x:Name="LookupHotkeyComboBox"
                                       SelectedValuePath="Tag"
                                       Width="260"
                                       HorizontalAlignment="Left"
                                       FontSize="14"
                                       Padding="8"
-                                      Background="#A5141B25"
-                                      Foreground="#F5F7FB"
-                                      BorderBrush="#385B7A8E"
+                                      Background="{DynamicResource PaletteA5141B25}"
+                                      Foreground="{DynamicResource PaletteF5F7FB}"
+                                      TextElement.Foreground="{DynamicResource PaletteF5F7FB}"
+                                      BorderBrush="{DynamicResource Palette385B7A8E}"
+                                      ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"
                                       SelectionChanged="LookupHotkeyComboBox_SelectionChanged">
+
                                 <ComboBoxItem Content="Ctrl + Shift + Space" Tag="ControlShiftSpace"/>
                                 <ComboBoxItem Content="Ctrl + Alt + L" Tag="ControlAltL"/>
                                 <ComboBoxItem Content="Ctrl + Shift + F8" Tag="ControlShiftF8"/>
                             </ComboBox>
                             <TextBlock x:Name="HotkeyStatus"
                                        FontSize="13"
-                                       Foreground="#B5BDD0"
+                                       Foreground="{DynamicResource PaletteB5BDD0}"
                                        TextWrapping="Wrap"
                                        Margin="0,12,0,0"/>
                             <TextBlock Text="The shortcut is registered only while ZhongMode is running. It may be unavailable if another app already owns it."
