@@ -6,44 +6,80 @@
         Width="1180"
         MinHeight="620"
         MinWidth="900"
-        Background="#111318"
-        Foreground="#E8E8EC"
+        Background="#0A0C10"
+        Foreground="#F5F7FB"
         FontFamily="Segoe UI"
         WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
-        <SolidColorBrush x:Key="SurfaceBrush" Color="#20232B"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#999DAA"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#E6B85C"/>
+        <!-- Color Palette -->
+        <SolidColorBrush x:Key="BackgroundDarkBrush" Color="#0A0C10"/>
+        <SolidColorBrush x:Key="SurfaceDarkBrush" Color="#12151F"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#8B95A8"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#6ECFE6"/>
+        <SolidColorBrush x:Key="AccentBrushAlt" Color="#4DB8D9"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F7FB"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D1D5E0"/>
 
+        <!-- Glass Surface Gradients -->
+        <LinearGradientBrush x:Key="SurfaceBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#D31B232F" Offset="0"/>
+            <GradientStop Color="#B9141B26" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="SurfaceHoverBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E0263649" Offset="0"/>
+            <GradientStop Color="#C81F2D3A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="InsetSurfaceBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#8C192230" Offset="0"/>
+            <GradientStop Color="#6E141B25" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Glass Edge/Border Gradient (subtle light reflection) -->
+        <LinearGradientBrush x:Key="GlassEdgeBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#506ECFE6" Offset="0"/>
+            <GradientStop Color="#20FFFFFF" Offset="0.4"/>
+            <GradientStop Color="#15FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Drop Shadow Effect -->
+        <DropShadowEffect x:Key="GlassShadow" Color="#000000" BlurRadius="24" ShadowDepth="8" Opacity="0.32"/>
+
+        <!-- Navigation Button Style -->
         <Style x:Key="NavButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#D5D6DE"/>
+            <Setter Property="Foreground" Value="#D1D5E0"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Padding" Value="14,12"/>
             <Setter Property="Margin" Value="0,4"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="ButtonBorder"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="8"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter VerticalAlignment="Center"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#292C35"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#1E2A3A"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#536ECFE6"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="ButtonBorder" Property="Background" Value="#30333D"/>
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#213340"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.55"/>
+                                <Setter Property="Opacity" Value="0.5"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -51,26 +87,95 @@
             </Setter>
         </Style>
 
+        <!-- Text Input Style -->
         <Style x:Key="SurfaceTextBox" TargetType="TextBox">
             <Setter Property="Height" Value="46"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="Padding" Value="13,10"/>
-            <Setter Property="Background" Value="#30333D"/>
-            <Setter Property="Foreground" Value="#F5F5F7"/>
-            <Setter Property="CaretBrush" Value="#E6B85C"/>
+            <Setter Property="Background" Value="#A5141B25"/>
+            <Setter Property="Foreground" Value="#F5F7FB"/>
+            <Setter Property="CaretBrush" Value="#6ECFE6"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#424651"/>
+            <Setter Property="BorderBrush" Value="#385B7A8E"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="SelectionBrush" Value="#456ECFE6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="TextBoxBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TextBoxBorder" Property="BorderBrush" Value="#806ECFE6"/>
+                                <Setter TargetName="TextBoxBorder" Property="Background" Value="#B41C2436"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
+        <!-- Accent Button Style -->
         <Style x:Key="AccentButton" TargetType="Button">
-            <Setter Property="Background" Value="#E6B85C"/>
-            <Setter Property="Foreground" Value="#17181D"/>
+            <Setter Property="Background" Value="#D26ECFE6"/>
+            <Setter Property="Foreground" Value="#071319"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Padding" Value="18,12"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#70FFFFFF"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="AccentButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="AccentButtonBorder" Property="Background" Value="#E25EC8E0"/>
+                                <Setter TargetName="AccentButtonBorder" Property="BorderBrush" Value="#B3D8F4FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="AccentButtonBorder" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="AccentButtonBorder" Property="Opacity" Value="0.48"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Glass Panel Style -->
+        <Style x:Key="GlassPanel" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GlassEdgeBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Effect" Value="{StaticResource GlassShadow}"/>
+        </Style>
+
+        <!-- Inset Glass Panel Style -->
+        <Style x:Key="InsetGlassPanel" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource InsetSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
         </Style>
     </Window.Resources>
 
@@ -80,7 +185,16 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" Background="#191B21">
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#D8151D2B" Offset="0"/>
+                    <GradientStop Color="#C8101620" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="0" Opacity="0.4"/>
+            </Border.Effect>
             <Grid Margin="18,22">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -96,7 +210,7 @@
                     <TextBlock Text="ZHONGMODE"
                                FontSize="11"
                                FontWeight="SemiBold"
-                               Foreground="#888B98"
+                               Foreground="#6B7A8E"
                                Margin="2,5,0,30"/>
                 </StackPanel>
 
@@ -116,14 +230,22 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Margin="4,0,0,4">
-                    <Border Height="1" Background="#30323A" Margin="0,0,0,14"/>
+                    <Border Height="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#20FFFFFF" Offset="0"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Height="0.5" Background="#15FFFFFF" Margin="0,1,0,13"/>
                     <TextBlock Text="LEARNING CHINESE"
                                FontSize="10"
                                FontWeight="SemiBold"
-                               Foreground="#777B87"/>
+                               Foreground="#5B6B7F"/>
                     <TextBlock Text="Learn a little every day."
                                FontSize="12"
-                               Foreground="#999DAA"
+                               Foreground="#8B95A8"
                                Margin="0,5,0,0"/>
                 </StackPanel>
             </Grid>
@@ -131,20 +253,22 @@
 
         <ScrollViewer Grid.Column="1"
                       VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
+                      HorizontalScrollBarVisibility="Disabled"
+                      Background="#0A0C10"
+                      Foreground="#F5F7FB">
             <Grid Margin="38,34,38,40">
                 <StackPanel x:Name="HomePage">
                     <TextBlock Text="Welcome to ZhongMode"
                                FontSize="30"
                                FontWeight="Bold"
-                               Margin="0,0,0,8"/>
+                               Margin="0,0,0,8"
+                               Foreground="#F5F7FB"/>
                     <TextBlock Text="Learn Chinese through everyday computer use."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,0,0,28"/>
 
-                    <Border Background="{StaticResource SurfaceBrush}"
-                            CornerRadius="14"
+                    <Border Style="{StaticResource GlassPanel}"
                             Padding="26"
                             Margin="0,0,0,22">
                         <StackPanel>
@@ -154,10 +278,11 @@
                                        Foreground="{StaticResource AccentBrush}"/>
                             <TextBlock Text="Your Chinese learning journey starts here."
                                        FontSize="16"
-                                       Margin="0,9,0,16"/>
+                                       Margin="0,9,0,16"
+                                       Foreground="#F5F7FB"/>
                             <TextBlock Text="Explore Chinese words, discover their meaning, and start building your vocabulary one phrase at a time."
                                        FontSize="14"
-                                       Foreground="#A5A8B3"
+                                       Foreground="#A9B4C0"
                                        TextWrapping="Wrap"
                                        MaxWidth="690"/>
                         </StackPanel>
@@ -166,18 +291,23 @@
                     <TextBlock Text="Get started"
                                FontSize="20"
                                FontWeight="Bold"
-                               Margin="0,4,0,12"/>
+                               Margin="0,4,0,12"
+                               Foreground="#F5F7FB"/>
 
                     <Button Content="字   Look up a Chinese word"
                             Style="{StaticResource NavButton}"
                             HorizontalContentAlignment="Left"
                             Click="Dictionary_Click"/>
 
-                    <Border Background="#191B21" CornerRadius="12" Padding="20" Margin="0,20,0,0">
+                    <Border Style="{StaticResource GlassPanel}"
+                            CornerRadius="12" 
+                            Padding="20" 
+                            Margin="0,20,0,0">
                         <StackPanel>
                             <TextBlock Text="A small daily practice"
                                        FontSize="16"
-                                       FontWeight="SemiBold"/>
+                                       FontWeight="SemiBold"
+                                       Foreground="#F5F7FB"/>
                             <TextBlock Text="Try learning one new word today. The Dictionary includes a small set of sample entries to help you explore the app."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
@@ -191,18 +321,20 @@
                     <TextBlock Text="Dictionary"
                                FontSize="30"
                                FontWeight="Bold"
-                               Margin="0,0,0,8"/>
-                    <TextBlock Text="Search the offline Chinese-English dictionary by Chinese, Pinyin, or English."
+                               Margin="0,0,0,8"
+                               Foreground="#F5F7FB"/>
+                    <TextBlock Text="Search the offline Chinese-English dictionary by Chinese, tone-marked Pinyin, or English."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,0,0,26"/>
 
-                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="26">
+                    <Border Style="{StaticResource GlassPanel}" Padding="26">
                         <StackPanel>
                             <TextBlock Text="Look up a word"
                                        FontSize="20"
                                        FontWeight="Bold"
-                                       Margin="0,0,0,7"/>
+                                       Margin="0,0,0,7"
+                                       Foreground="#F5F7FB"/>
                             <TextBlock Text="Look up Simplified or Traditional Chinese words and phrases, Pinyin, or English meanings."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
@@ -226,15 +358,15 @@
 
                             <TextBlock Text="CC-CEDICT provides Pinyin and one or more English definitions for each entry."
                                        FontSize="12"
-                                       Foreground="#858996"
+                                       Foreground="#6B7A8E"
                                        Margin="2,8,0,0"/>
 
-                            <Border Background="#191B21" CornerRadius="10" Padding="20" Margin="0,24,0,0">
+                            <Border Style="{StaticResource InsetGlassPanel}" Padding="20" Margin="0,24,0,0">
                                 <StackPanel>
                                     <TextBlock Text="RESULT"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#858996"
+                                               Foreground="#6B7A8E"
                                                Margin="0,0,0,10"/>
                                     <TextBlock x:Name="ResultWord"
                                                Text=""
@@ -244,11 +376,12 @@
                                     <TextBlock x:Name="ResultPinyin"
                                                Text=""
                                                FontSize="19"
-                                               Margin="0,4,0,2"/>
+                                               Margin="0,4,0,2"
+                                               Foreground="#D1D5E0"/>
                                     <TextBlock x:Name="ResultMeaning"
                                                Text=""
                                                FontSize="16"
-                                               Foreground="#C3C5CE"/>
+                                               Foreground="#B5BDD0"/>
                                     <TextBlock x:Name="ResultExample"
                                                Text=""
                                                FontSize="14"
@@ -259,7 +392,7 @@
                                     <TextBlock x:Name="LookupStatus"
                                                 Visibility="Collapsed"
                                                 FontSize="13"
-                                                Foreground="#E6B85C"
+                                                Foreground="#6ECFE6"
                                                 TextWrapping="Wrap"
                                                 Margin="0,14,0,0"/>
                                     <Button x:Name="SaveToVocabularyButton"
@@ -268,13 +401,134 @@
                                             Margin="0,20,0,0"
                                             Click="SaveToVocabulary_Click"
                                             IsEnabled="False"/>
+                                    <StackPanel x:Name="AlternativeResultsPanel" Visibility="Collapsed" Margin="0,18,0,0">
+                                        <TextBlock Text="Other matching entries"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Margin="0,0,0,6"
+                                                   Foreground="#D1D5E0"/>
+                                        <ItemsControl x:Name="AlternativeResultsList">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource InsetGlassPanel}" Padding="12" Margin="0,5,0,0">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel>
+                                                                <TextBlock Text="{Binding Hanzi}"
+                                                                           FontSize="19"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{StaticResource AccentBrush}"/>
+                                                                <TextBlock Text="{Binding Pinyin}" 
+                                                                           FontSize="14" 
+                                                                           Margin="0,3,0,0"
+                                                                           Foreground="#D1D5E0"/>
+                                                                <TextBlock Text="{Binding Meaning}"
+                                                                           FontSize="13"
+                                                                           Foreground="#B5BDD0"
+                                                                           TextWrapping="Wrap"
+                                                                           Margin="0,2,0,0"/>
+                                                            </StackPanel>
+                                                            <Button Grid.Column="1"
+                                                                    Content="{Binding SaveButtonText}"
+                                                                    Style="{StaticResource AccentButton}"
+                                                                    Margin="12,0,0,0"
+                                                                    VerticalAlignment="Center"
+                                                                    IsEnabled="{Binding CanSave}"
+                                                                    Click="SaveAlternativeResult_Click"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
+                    <Border Style="{StaticResource GlassPanel}" Padding="26" Margin="0,20,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Analyze a sentence"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,7"
+                                       Foreground="#F5F7FB"/>
+                            <TextBlock Text="Enter Chinese to see dictionary-based Pinyin and a longest-match word breakdown."
+                                       FontSize="14"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       Margin="0,0,0,14"/>
+                            <TextBox x:Name="SentenceInput"
+                                     Style="{StaticResource SurfaceTextBox}"
+                                     Height="78"
+                                     VerticalContentAlignment="Top"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     ToolTip="Enter a Chinese sentence"/>
+                            <Button Content="Analyze sentence"
+                                    Style="{StaticResource AccentButton}"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,12,0,0"
+                                    Click="AnalyzeSentence_Click"/>
+                            <TextBlock x:Name="SentencePinyin"
+                                       FontSize="18"
+                                       TextWrapping="Wrap"
+                                       Margin="0,16,0,8"
+                                       Foreground="#D1D5E0"
+                                       Visibility="Collapsed"/>
+                            <TextBlock x:Name="SentenceAnalysisStatus"
+                                       FontSize="13"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,4,0,0"
+                                       Visibility="Collapsed"/>
+                            <ItemsControl x:Name="SentenceBreakdownList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource InsetGlassPanel}" Padding="12" Margin="0,5,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Hanzi}"
+                                                               FontSize="19"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Pinyin}" 
+                                                               FontSize="14" 
+                                                               Margin="0,3,0,0"
+                                                               Foreground="#D1D5E0"/>
+                                                    <TextBlock Text="{Binding Meaning}"
+                                                               FontSize="13"
+                                                               Foreground="#B5BDD0"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1"
+                                                        Content="{Binding SaveButtonText}"
+                                                        Style="{StaticResource AccentButton}"
+                                                        Margin="12,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        IsEnabled="{Binding CanSave}"
+                                                        Click="SaveSentenceSegment_Click"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
                             <TextBlock Text="Dictionary lookups run locally after CC-CEDICT data is installed. See data/CC-CEDICT-ATTRIBUTION.txt for source and license."
                                        FontSize="12"
-                                       Foreground="#777B87"
+                                       Foreground="#5B6B7F"
                                        TextWrapping="Wrap"
                                        Margin="0,16,0,0"/>
+                    <TextBlock Text="Original beginner examples are provided under CC0 1.0; see data/BEGINNER-EXAMPLES-ATTRIBUTION.txt."
+                               FontSize="12"
+                               Foreground="#5B6B7F"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -283,13 +537,14 @@
                     <TextBlock Text="My Vocabulary"
                                FontSize="30"
                                FontWeight="Bold"
-                               Margin="0,0,0,8"/>
+                               Margin="0,0,0,8"
+                               Foreground="#F5F7FB"/>
                     <TextBlock Text="Words you've saved for later review."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,0,0,26"/>
 
-                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="26">
+                    <Border Style="{StaticResource GlassPanel}" Padding="26">
                         <StackPanel>
                             <TextBlock x:Name="VocabularyEmptyMessage"
                                        Text="No vocabulary saved yet. Start by looking up words in the Dictionary!"
@@ -297,13 +552,13 @@
                                        Foreground="{StaticResource MutedBrush}"
                                        TextWrapping="Wrap"/>
                             <ListBox x:Name="VocabularyListBox"
-                                     Background="#191B21"
-                                     Foreground="#E8E8EC"
+                                     Background="Transparent"
+                                     Foreground="#F5F7FB"
                                      BorderThickness="0"
                                      Visibility="Collapsed">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#20232B" CornerRadius="8" Padding="16" Margin="0,8">
+                                        <Border Style="{StaticResource InsetGlassPanel}" Padding="16" Margin="0,8">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
@@ -316,10 +571,11 @@
                                                                Foreground="{StaticResource AccentBrush}"/>
                                                     <TextBlock Text="{Binding Pinyin}"
                                                                FontSize="14"
-                                                               Margin="0,4,0,2"/>
+                                                               Margin="0,4,0,2"
+                                                               Foreground="#D1D5E0"/>
                                                     <TextBlock Text="{Binding Meaning}"
                                                                FontSize="13"
-                                                               Foreground="#C3C5CE"/>
+                                                               Foreground="#B5BDD0"/>
                                                     <TextBlock Text="{Binding Example}"
                                                                FontSize="12"
                                                                Foreground="{StaticResource MutedBrush}"
@@ -329,7 +585,7 @@
                                                 <Button Grid.Column="1"
                                                         Content="✕"
                                                         Style="{StaticResource NavButton}"
-                                                        Foreground="#E6B85C"
+                                                        Foreground="#6ECFE6"
                                                         FontSize="18"
                                                         VerticalAlignment="Top"
                                                         Click="RemoveVocabularyItem_Click"
@@ -345,19 +601,47 @@
 
                 <StackPanel x:Name="PlaceholderPage" Visibility="Collapsed">
                     <TextBlock x:Name="PlaceholderTitle"
-                               Text="Coming Soon"
+                               Text="Settings"
                                FontSize="30"
                                FontWeight="Bold"
-                               Margin="0,0,0,12"/>
-                    <TextBlock Text="This feature is planned for a future version of ZhongMode."
+                               Margin="0,0,0,12"
+                               Foreground="#F5F7FB"/>
+                    <TextBlock Text="Choose a global shortcut to look up selected text from another application. ZhongMode only reads a selection after you press the shortcut; it does not monitor typing."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                TextWrapping="Wrap"/>
-                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="20" Margin="0,24,0,0">
-                        <TextBlock Text="Thanks for being part of the journey. More learning tools are on the way."
-                                   FontSize="14"
-                                   Foreground="#C3C5CE"
-                                   TextWrapping="Wrap"/>
+                    <Border Style="{StaticResource GlassPanel}" Padding="20" Margin="0,24,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Selected-text lookup shortcut"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,12"
+                                       Foreground="#F5F7FB"/>
+                            <ComboBox x:Name="LookupHotkeyComboBox"
+                                      SelectedValuePath="Tag"
+                                      Width="260"
+                                      HorizontalAlignment="Left"
+                                      FontSize="14"
+                                      Padding="8"
+                                      Background="#A5141B25"
+                                      Foreground="#F5F7FB"
+                                      BorderBrush="#385B7A8E"
+                                      SelectionChanged="LookupHotkeyComboBox_SelectionChanged">
+                                <ComboBoxItem Content="Ctrl + Shift + Space" Tag="ControlShiftSpace"/>
+                                <ComboBoxItem Content="Ctrl + Alt + L" Tag="ControlAltL"/>
+                                <ComboBoxItem Content="Ctrl + Shift + F8" Tag="ControlShiftF8"/>
+                            </ComboBox>
+                            <TextBlock x:Name="HotkeyStatus"
+                                       FontSize="13"
+                                       Foreground="#B5BDD0"
+                                       TextWrapping="Wrap"
+                                       Margin="0,12,0,0"/>
+                            <TextBlock Text="The shortcut is registered only while ZhongMode is running. It may be unavailable if another app already owns it."
+                                       FontSize="12"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
                     </Border>
                 </StackPanel>
             </Grid>

@@ -1,0 +1,26 @@
+namespace ZhongMode;
+
+public sealed record BeginnerExample(string Sentence, string Pinyin, string Translation);
+
+public static class BeginnerExampleCatalog
+{
+    private static readonly BeginnerExample[] Examples =
+    [
+        new("??????", "W? x?huan h? ch?.", "I like drinking tea."),
+        new("??????", "N? j?nti?n m?ng ma?", "Are you busy today?"),
+        new("??????", "T? z?i ji? k?n sh?.", "He reads at home."),
+        new("????????", "W?men m?ngti?n q? xu?xi?o.", "We are going to school tomorrow."),
+        new("???????", "Q?ng g?i w? y? b?i shu?.", "Please give me a glass of water."),
+        new("???????", "T? de m?o h?n k?'?i.", "Her cat is very cute."),
+        new("????????", "Zh?ge p?nggu? du?shao qi?n?", "How much is this apple?"),
+        new("???????", "W? xi?ng xu?x? Zh?ngw?n.", "I want to study Chinese."),
+        new("?????", "Xi?nz?i j? di?n?", "What time is it now?"),
+        new("???????", "Xi?xie n? de b?ngzh?.", "Thank you for your help.")
+    ];
+
+    public static BeginnerExample? FindForWord(string hanzi)
+    {
+        return Examples.FirstOrDefault(example =>
+            example.Sentence.Contains(hanzi, StringComparison.Ordinal));
+    }
+}

@@ -1,0 +1,8 @@
+ZhongMode beginner example sentences
+
+The example sentences, Pinyin, and translations in BeginnerExampleCatalog.cs were written specifically for ZhongMode and are not copied from a third-party corpus.
+
+They are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+No network service or external example database is used at runtime.

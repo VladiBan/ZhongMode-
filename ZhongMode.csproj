@@ -18,6 +18,8 @@
           Condition="Exists('data\cedict_ts.u8')" />
     <None Update="data\CC-CEDICT-ATTRIBUTION.txt"
           CopyToOutputDirectory="PreserveNewest" />
+    <None Update="data\BEGINNER-EXAMPLES-ATTRIBUTION.txt"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
