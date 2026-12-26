@@ -1,12 +1,295 @@
-﻿<Window x:Class="ZhongMode.MainWindow"
+<Window x:Class="ZhongMode.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ZhongMode"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="ZhongMode"
+        Height="760"
+        Width="1180"
+        MinHeight="620"
+        MinWidth="900"
+        Background="#111318"
+        Foreground="#E8E8EC"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen">
 
+    <Window.Resources>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#20232B"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#999DAA"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#E6B85C"/>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#D5D6DE"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#292C35"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#30333D"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SurfaceTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="13,10"/>
+            <Setter Property="Background" Value="#30333D"/>
+            <Setter Property="Foreground" Value="#F5F5F7"/>
+            <Setter Property="CaretBrush" Value="#E6B85C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#424651"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="AccentButton" TargetType="Button">
+            <Setter Property="Background" Value="#E6B85C"/>
+            <Setter Property="Foreground" Value="#17181D"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="238"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#191B21">
+            <Grid Margin="18,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="中文模式"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="ZHONGMODE"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#888B98"
+                               Margin="2,5,0,30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="HomeNavButton" Content="⌂   Home"
+                            Style="{StaticResource NavButton}"
+                            Click="Home_Click"/>
+                    <Button x:Name="DictionaryNavButton" Content="字   Dictionary"
+                            Style="{StaticResource NavButton}"
+                            Click="Dictionary_Click"/>
+                    <Button x:Name="VocabularyNavButton" Content="▣   Vocabulary"
+                            Style="{StaticResource NavButton}"
+                            Click="Vocabulary_Click"/>
+                    <Button x:Name="SettingsNavButton" Content="⚙   Settings"
+                            Style="{StaticResource NavButton}"
+                            Click="Settings_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="4,0,0,4">
+                    <Border Height="1" Background="#30323A" Margin="0,0,0,14"/>
+                    <TextBlock Text="LEARNING CHINESE"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="#777B87"/>
+                    <TextBlock Text="Learn a little every day."
+                               FontSize="12"
+                               Foreground="#999DAA"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="38,34,38,40">
+                <StackPanel x:Name="HomePage">
+                    <TextBlock Text="Welcome to ZhongMode"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Learn Chinese through everyday computer use."
+                               FontSize="16"
+                               Foreground="{StaticResource MutedBrush}"
+                               Margin="0,0,0,28"/>
+
+                    <Border Background="{StaticResource SurfaceBrush}"
+                            CornerRadius="14"
+                            Padding="26"
+                            Margin="0,0,0,22">
+                        <StackPanel>
+                            <TextBlock Text="你的中文学习之旅"
+                                       FontSize="25"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock Text="Your Chinese learning journey starts here."
+                                       FontSize="16"
+                                       Margin="0,9,0,16"/>
+                            <TextBlock Text="Explore Chinese words, discover their meaning, and start building your vocabulary one phrase at a time."
+                                       FontSize="14"
+                                       Foreground="#A5A8B3"
+                                       TextWrapping="Wrap"
+                                       MaxWidth="690"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Get started"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,4,0,12"/>
+
+                    <Button Content="字   Look up a Chinese word"
+                            Style="{StaticResource NavButton}"
+                            HorizontalContentAlignment="Left"
+                            Click="Dictionary_Click"/>
+
+                    <Border Background="#191B21" CornerRadius="12" Padding="20" Margin="0,20,0,0">
+                        <StackPanel>
+                            <TextBlock Text="A small daily practice"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Text="Try learning one new word today. The Dictionary includes a small set of sample entries to help you explore the app."
+                                       FontSize="14"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="DictionaryPage" Visibility="Collapsed">
+                    <TextBlock Text="Dictionary"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Explore sample Chinese words and their meanings."
+                               FontSize="16"
+                               Foreground="{StaticResource MutedBrush}"
+                               Margin="0,0,0,26"/>
+
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="26">
+                        <StackPanel>
+                            <TextBlock Text="Look up a word"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,7"/>
+                            <TextBlock Text="Search the included sample entries by Chinese word or phrase."
+                                       FontSize="14"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       Margin="0,0,0,18"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="DictionaryInput"
+                                         Style="{StaticResource SurfaceTextBox}"
+                                         ToolTip="Enter a Chinese word, for example 你好"
+                                         KeyDown="DictionaryInput_KeyDown"/>
+                                <Button Grid.Column="1"
+                                        Content="Look up"
+                                        Style="{StaticResource AccentButton}"
+                                        Margin="10,0,0,0"
+                                        Click="Lookup_Click"/>
+                            </Grid>
+
+                            <TextBlock Text="Try 你好, 谢谢, 学习, or 中国."
+                                       FontSize="12"
+                                       Foreground="#858996"
+                                       Margin="2,8,0,0"/>
+
+                            <Border Background="#191B21" CornerRadius="10" Padding="20" Margin="0,24,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="RESULT"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               Foreground="#858996"
+                                               Margin="0,0,0,10"/>
+                                    <TextBlock x:Name="ResultWord"
+                                               Text="你好"
+                                               FontSize="32"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource AccentBrush}"/>
+                                    <TextBlock x:Name="ResultPinyin"
+                                               Text="Nǐ hǎo"
+                                               FontSize="19"
+                                               Margin="0,4,0,2"/>
+                                    <TextBlock x:Name="ResultMeaning"
+                                               Text="Hello"
+                                               FontSize="16"
+                                               Foreground="#C3C5CE"/>
+                                    <TextBlock x:Name="ResultExample"
+                                               Text="Example: 你好！很高兴认识你。"
+                                               FontSize="14"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,16,0,0"/>
+                                    <TextBlock x:Name="LookupStatus"
+                                               Visibility="Collapsed"
+                                               FontSize="13"
+                                               Foreground="#E6B85C"
+                                               TextWrapping="Wrap"
+                                               Margin="0,14,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="This is a built-in sample dictionary; online or comprehensive lookup is not available yet."
+                                       FontSize="12"
+                                       Foreground="#777B87"
+                                       TextWrapping="Wrap"
+                                       Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="PlaceholderPage" Visibility="Collapsed">
+                    <TextBlock x:Name="PlaceholderTitle"
+                               Text="Coming Soon"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+                    <TextBlock Text="This feature is planned for a future version of ZhongMode."
+                               FontSize="16"
+                               Foreground="{StaticResource MutedBrush}"
+                               TextWrapping="Wrap"/>
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="20" Margin="0,24,0,0">
+                        <TextBlock Text="Thanks for being part of the journey. More learning tools are on the way."
+                                   FontSize="14"
+                                   Foreground="#C3C5CE"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </Window>
