@@ -1,0 +1,10 @@
+CC-CEDICT Chinese-English Dictionary
+
+Source: https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+Data download: https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+License text: https://creativecommons.org/licenses/by-sa/4.0/
+
+CC-CEDICT is maintained by its contributors. ZhongMode's dictionary parser is separate from the CC-CEDICT data. Any redistributed CC-CEDICT data or adaptations must retain attribution and comply with CC BY-SA 4.0.
+
+The local data file is created by running scripts/Download-CcCedict.ps1. No dictionary entries are embedded in application source code.

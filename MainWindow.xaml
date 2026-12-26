@@ -192,7 +192,7 @@
                                FontSize="30"
                                FontWeight="Bold"
                                Margin="0,0,0,8"/>
-                    <TextBlock Text="Explore sample Chinese words and their meanings."
+                    <TextBlock Text="Search the offline Chinese-English dictionary by Chinese, Pinyin, or English."
                                FontSize="16"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,0,0,26"/>
@@ -203,7 +203,7 @@
                                        FontSize="20"
                                        FontWeight="Bold"
                                        Margin="0,0,0,7"/>
-                            <TextBlock Text="Search the included sample entries by Chinese word or phrase."
+                            <TextBlock Text="Look up Simplified or Traditional Chinese words and phrases, Pinyin, or English meanings."
                                        FontSize="14"
                                        Foreground="{StaticResource MutedBrush}"
                                        Margin="0,0,0,18"/>
@@ -224,7 +224,7 @@
                                         Click="Lookup_Click"/>
                             </Grid>
 
-                            <TextBlock Text="Try 你好, 谢谢, 学习, or 中国."
+                            <TextBlock Text="CC-CEDICT provides Pinyin and one or more English definitions for each entry."
                                        FontSize="12"
                                        Foreground="#858996"
                                        Margin="2,8,0,0"/>
@@ -237,37 +237,108 @@
                                                Foreground="#858996"
                                                Margin="0,0,0,10"/>
                                     <TextBlock x:Name="ResultWord"
-                                               Text="你好"
+                                               Text=""
                                                FontSize="32"
                                                FontWeight="SemiBold"
                                                Foreground="{StaticResource AccentBrush}"/>
                                     <TextBlock x:Name="ResultPinyin"
-                                               Text="Nǐ hǎo"
+                                               Text=""
                                                FontSize="19"
                                                Margin="0,4,0,2"/>
                                     <TextBlock x:Name="ResultMeaning"
-                                               Text="Hello"
+                                               Text=""
                                                FontSize="16"
                                                Foreground="#C3C5CE"/>
                                     <TextBlock x:Name="ResultExample"
-                                               Text="Example: 你好！很高兴认识你。"
+                                               Text=""
                                                FontSize="14"
                                                Foreground="{StaticResource MutedBrush}"
                                                TextWrapping="Wrap"
-                                               Margin="0,16,0,0"/>
+                                               Margin="0,16,0,0"
+                                               Visibility="Collapsed"/>
                                     <TextBlock x:Name="LookupStatus"
-                                               Visibility="Collapsed"
-                                               FontSize="13"
-                                               Foreground="#E6B85C"
-                                               TextWrapping="Wrap"
-                                               Margin="0,14,0,0"/>
+                                                Visibility="Collapsed"
+                                                FontSize="13"
+                                                Foreground="#E6B85C"
+                                                TextWrapping="Wrap"
+                                                Margin="0,14,0,0"/>
+                                    <Button x:Name="SaveToVocabularyButton"
+                                            Content="✓   Save to Vocabulary"
+                                            Style="{StaticResource AccentButton}"
+                                            Margin="0,20,0,0"
+                                            Click="SaveToVocabulary_Click"
+                                            IsEnabled="False"/>
                                 </StackPanel>
                             </Border>
-                            <TextBlock Text="This is a built-in sample dictionary; online or comprehensive lookup is not available yet."
+                            <TextBlock Text="Dictionary lookups run locally after CC-CEDICT data is installed. See data/CC-CEDICT-ATTRIBUTION.txt for source and license."
                                        FontSize="12"
                                        Foreground="#777B87"
                                        TextWrapping="Wrap"
                                        Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="VocabularyPage" Visibility="Collapsed">
+                    <TextBlock Text="My Vocabulary"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Words you've saved for later review."
+                               FontSize="16"
+                               Foreground="{StaticResource MutedBrush}"
+                               Margin="0,0,0,26"/>
+
+                    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="26">
+                        <StackPanel>
+                            <TextBlock x:Name="VocabularyEmptyMessage"
+                                       Text="No vocabulary saved yet. Start by looking up words in the Dictionary!"
+                                       FontSize="16"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       TextWrapping="Wrap"/>
+                            <ListBox x:Name="VocabularyListBox"
+                                     Background="#191B21"
+                                     Foreground="#E8E8EC"
+                                     BorderThickness="0"
+                                     Visibility="Collapsed">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#20232B" CornerRadius="8" Padding="16" Margin="0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Hanzi}"
+                                                               FontSize="20"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource AccentBrush}"/>
+                                                    <TextBlock Text="{Binding Pinyin}"
+                                                               FontSize="14"
+                                                               Margin="0,4,0,2"/>
+                                                    <TextBlock Text="{Binding Meaning}"
+                                                               FontSize="13"
+                                                               Foreground="#C3C5CE"/>
+                                                    <TextBlock Text="{Binding Example}"
+                                                               FontSize="12"
+                                                               Foreground="{StaticResource MutedBrush}"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,8,0,0"/>
+                                                </StackPanel>
+                                                <Button Grid.Column="1"
+                                                        Content="✕"
+                                                        Style="{StaticResource NavButton}"
+                                                        Foreground="#E6B85C"
+                                                        FontSize="18"
+                                                        VerticalAlignment="Top"
+                                                        Click="RemoveVocabularyItem_Click"
+                                                        DataContext="{Binding Hanzi}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
                         </StackPanel>
                     </Border>
                 </StackPanel>

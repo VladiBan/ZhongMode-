@@ -8,4 +8,16 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="data\cedict_ts.u8"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('data\cedict_ts.u8')" />
+    <None Update="data\CC-CEDICT-ATTRIBUTION.txt"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
